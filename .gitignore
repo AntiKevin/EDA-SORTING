@@ -2,3 +2,6 @@
 *.d
 sort_main
 test_basic
+bench_sort
+sort_profile
+gmon.out
