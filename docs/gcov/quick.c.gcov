@@ -1,0 +1,45 @@
+        -:    0:Source:src/avancados/quick.c
+        -:    1:#include "../algoritmos.h"
+        -:    2:
+   375111:    3:static void troca(int *a, int *b, Metricas *m) {
+   375111:    4:    if (a == b)
+   146142:    5:        return;
+   228969:    6:    int aux = *a;
+   228969:    7:    *a = *b;
+   228969:    8:    *b = aux;
+   228969:    9:    m->trocas++;
+        -:   10:}
+        -:   11:
+    32693:   12:static void ordena(int v[], int baixo, int alto, Metricas *m) {
+    32693:   13:    if (baixo >= alto)
+    16353:   14:        return;
+        -:   15:
+    16340:   16:    int pivo = v[baixo + (alto - baixo) / 2];
+    16340:   17:    int menor = baixo;
+    16340:   18:    int atual = baixo;
+    16340:   19:    int maior = alto;
+        -:   20:
+   413473:   21:    while (atual <= maior) {
+   397133:   22:        m->comparacoes++;
+   397133:   23:        if (v[atual] < pivo) {
+   204915:   24:            troca(&v[menor], &v[atual], m);
+   204915:   25:            menor++;
+   204915:   26:            atual++;
+        -:   27:        } else {
+   192218:   28:            m->comparacoes++;
+   192218:   29:            if (v[atual] > pivo) {
+   170196:   30:                troca(&v[atual], &v[maior], m);
+   170196:   31:                maior--;
+        -:   32:            } else {
+    22022:   33:                atual++;
+        -:   34:            }
+        -:   35:        }
+        -:   36:    }
+        -:   37:
+    16340:   38:    ordena(v, baixo, menor - 1, m);
+    16340:   39:    ordena(v, maior + 1, alto, m);
+        -:   40:}
+        -:   41:
+       13:   42:void quickSort(int v[], int n, Metricas *m) {
+       13:   43:    ordena(v, 0, n - 1, m);
+       13:   44:}
