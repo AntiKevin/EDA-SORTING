@@ -1,4 +1,3 @@
-/* src/main.c */
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -41,7 +40,7 @@ int main(int argc, char *argv[]) {
         return 1;
     }
 
-    srand(42);                         /* semente fixa: execuções reprodutíveis */
+    srand(42);
     for (int i = 0; i < n; i++)
         orig[i] = rand() % 1000000;
 
@@ -51,10 +50,10 @@ int main(int argc, char *argv[]) {
             continue;
         encontrou = 1;
 
-        memcpy(v, orig, (size_t)n * sizeof(int));   /* cada algoritmo ordena uma cópia */
+        memcpy(v, orig, (size_t)n * sizeof(int));
         Metricas m = {0, 0};
 
-        clock_t ini = clock();                       /* cronometra só a ordenação */
+        clock_t ini = clock();
         ALGS[k].fn(v, n, &m);
         clock_t fim = clock();
 

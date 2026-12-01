@@ -1,4 +1,3 @@
-/* tests/test_basic.c */
 #include <stdio.h>
 #include <stdlib.h>
 #include "../src/algoritmos.h"
@@ -19,7 +18,6 @@ static long soma(const int v[], int n) {
     return s;
 }
 
-/* Ordena uma cópia de 'orig' e confere: (1) está ordenado e (2) não perdeu elementos */
 static void verifica(const char *alg, const char *caso, SortFn fn, const int orig[], int n) {
     int *v = malloc((size_t)(n > 0 ? n : 1) * sizeof(int));
     if (v == NULL) { fprintf(stderr, "falta de memória\n"); exit(2); }
@@ -80,7 +78,6 @@ static void testaAlgoritmo(const char *nome, SortFn fn) {
     testaGrandes(nome, fn);
 }
 
-/* Confere as comparações e trocas/movimentações esperadas para um vetor conhecido */
 static void testaMetricas(const char *alg, const char *caso, SortFn fn,
                           const int orig[], int n, unsigned long comp, unsigned long mov) {
     int *v = malloc((size_t)n * sizeof(int));
@@ -119,7 +116,7 @@ int main(void) {
 
     if (falhas > 0) {
         printf("\n%d teste(s) falharam\n", falhas);
-        return 1;               /* código de saída != 0: o make test também falha */
+        return 1;
     }
     printf("\nTodos os testes passaram\n");
     return 0;
